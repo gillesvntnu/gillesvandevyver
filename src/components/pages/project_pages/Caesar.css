@@ -1,0 +1,103 @@
+/* Caesar.css: styles for the Caesar cipher page.
+   Palette follows CommonStyles.css: #252947 accent, #374151 body text. */
+
+.caesar-card {
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 1.25rem;
+}
+
+.caesar-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.caesar-textarea {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    background: #fff;
+    color: #374151;
+    resize: vertical;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.caesar-output {
+    background: #f7f8fb;
+}
+
+.caesar-textarea:focus,
+.caesar-shift input:focus {
+    outline: 2px solid #252947;
+    outline-offset: 1px;
+}
+
+.caesar-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 0.4rem 0 0.8rem 0;
+}
+
+.caesar-shift {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-right: auto;
+}
+
+.caesar-shift input {
+    font: inherit;
+    font-weight: 400;
+    width: 5.5rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    color: #374151;
+}
+
+.caesar-button {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem;
+    border: 1px solid #252947;
+    border-radius: 0.5rem;
+    background: #252947;
+    color: #fff;
+    cursor: pointer;
+}
+
+.caesar-button:hover {
+    background: #4f5486;
+    border-color: #4f5486;
+}
+
+.caesar-button-secondary {
+    background: #fff;
+    color: #252947;
+}
+
+.caesar-button-secondary:hover {
+    background: #eef0f6;
+    color: #252947;
+    border-color: #252947;
+}
+
+/* Scoped to this page: CRA bundles all CSS globally. */
+.caesar-page code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: #f3f4f6;
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.25rem;
+}

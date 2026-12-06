@@ -14,6 +14,7 @@ import GenerativeAI from "./components/pages/project_pages/GenerativeAI";
 import AgenticAI from "./components/pages/project_pages/AgenticAI";
 import InteractiveRag from "./components/pages/project_pages/InteractiveRag";
 import YodelrPlayground from "./components/pages/project_pages/YodelrPlayground";
+import Caesar from "./components/pages/project_pages/Caesar";
 import PdfViewer from './components/viewers/PDFViewer';
 import JSXViewer from './components/viewers/JSXViewer';
 
@@ -51,6 +52,9 @@ function App() {
             <Route path='/projects/ask-a-bike-question' element={<InteractiveRag />} />
             <Route path='/projects/ask-my-research' element={<InteractiveRag />} />
             <Route path='/projects/yodelr' element={<YodelrPlayground />} />
+            {/* 'ceasar' is the shared link; 'caesar' is the correct spelling, so both work. */}
+            <Route path='/projects/ceasar' element={<Caesar />} />
+            <Route path='/projects/caesar' element={<Caesar />} />
             <Route path="/recommendation-pdf" element={<PdfViewer />} />
             <Route path="/recommendation" element={
               <JSXViewer/>
