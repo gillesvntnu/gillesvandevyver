@@ -4,8 +4,6 @@ import './Caesar.css';
 import { ALPHABET, encrypt, decrypt, crack } from './caesarCipher';
 
 const EXAMPLE = 'i came i saw i conquered';
-// Below this many alphabet characters, letter counts are too noisy to trust.
-const SHORT_TEXT = 30;
 
 /** Best language per shift, best shift first. */
 function rankShifts(candidates) {
@@ -32,9 +30,9 @@ const Caesar = () => {
     };
 
     const runCrack = () => {
-        const { candidates, sampleSize } = crack(input);
+        const { candidates } = crack(input);
         const ranked = rankShifts(candidates);
-        setGuess({ ranked, sampleSize });
+        setGuess({ ranked });
         applyShift(ranked[0].shift);
     };
 
@@ -47,17 +45,6 @@ const Caesar = () => {
     return (
         <div className="project-page-container caesar-page">
             <h1>Caesar cipher</h1>
-            <p>
-                The Caesar cipher replaces every letter with the letter a fixed number of places
-                further along in the alphabet. With a shift of 3, <code>hallo</code> becomes{' '}
-                <code>kdoor</code>. Decrypting moves every letter back again, so the shift is the key.
-            </p>
-            <p>
-                This page uses the Norwegian alphabet followed by a space
-                (<code>{ALPHABET.trim()}</code> + space), so spaces are encrypted too.
-                Anything else, such as uppercase letters, digits, punctuation and line breaks,
-                is left unchanged.
-            </p>
 
             <div className="vertical-card caesar-card">
                 <label className="caesar-label" htmlFor="caesar-input">Text</label>
@@ -110,12 +97,7 @@ const Caesar = () => {
                 {guess && (
                     <div className="caesar-guess" aria-live="polite">
                         <p>
-                            Most likely shift: <strong>{guess.ranked[0].shift}</strong>{' '}
-                            (reads most like {guess.ranked[0].language}).
-                            {guess.sampleSize < SHORT_TEXT && (
-                                <> With only {guess.sampleSize} letters to count, this guess may be
-                                wrong. Try the alternatives below, or paste a longer text.</>
-                            )}
+                            Most likely shift: <strong>{guess.ranked[0].shift}</strong>
                         </p>
                         <div className="caesar-alternatives">
                             <span>Other likely shifts:</span>
